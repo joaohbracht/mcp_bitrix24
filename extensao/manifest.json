@@ -1,0 +1,90 @@
+{
+  "manifest_version": "0.4",
+  "name": "bitrix24-mcp-readonly",
+  "display_name": "Bitrix24 CRM (somente leitura)",
+  "version": "1.0.0",
+  "description": "Converse com o seu Bitrix24 no Claude: CRM, funis, conversas de WhatsApp/Canais Abertos e chamadas, somente leitura.",
+  "long_description": "Servidor MCP somente leitura para o Bitrix24 (cloud), via webhook de entrada. Nenhuma ferramenta cria, altera ou exclui dados: há uma allowlist de métodos REST e bloqueio de qualquer método de escrita. A extensão conecta um portal: basta informar o webhook na instalação.",
+  "author": {
+    "name": "Joao Bracht"
+  },
+  "server": {
+    "type": "uv",
+    "entry_point": "src/bitrix24_mcp/__main__.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "--no-dev",
+        "python",
+        "-m",
+        "bitrix24_mcp"
+      ],
+      "env": {
+        "BITRIX_CONTAS": "conta1",
+        "BITRIX_CONTA1_WEBHOOK": "${user_config.webhook}",
+        "BITRIX_CONTA1_NOME": "Bitrix24",
+        "FUSO_HORARIO": "${user_config.fuso_horario}",
+        "CAMPOS_OCULTOS": "${user_config.campos_ocultos}",
+        "MASCARAR_DADOS_EM_TEXTO": "${user_config.mascarar_texto}",
+        "MAX_REGISTROS": "${user_config.max_registros}",
+        "LOG_LEVEL": "INFO"
+      }
+    }
+  },
+  "user_config": {
+    "webhook": {
+      "type": "string",
+      "title": "Webhook de entrada do Bitrix24",
+      "description": "URL do webhook de entrada do portal, no formato https://SEU-PORTAL.bitrix24.com.br/rest/<id>/<token>/.",
+      "sensitive": true,
+      "required": true
+    },
+    "fuso_horario": {
+      "type": "string",
+      "title": "Fuso horário de referência",
+      "description": "Nome IANA do fuso usado nos filtros de período (ex.: America/Sao_Paulo, America/Manaus, Europe/Lisbon).",
+      "default": "America/Sao_Paulo",
+      "required": false
+    },
+    "campos_ocultos": {
+      "type": "string",
+      "title": "Campos ocultos",
+      "description": "Campos removidos de todas as respostas, separados por vírgula. Inclua os UF_CRM_* que guardam dados pessoais (CPF, RG, data de nascimento...).",
+      "default": "PHONE,EMAIL",
+      "required": false
+    },
+    "mascarar_texto": {
+      "type": "boolean",
+      "title": "Mascarar dados pessoais em textos",
+      "description": "Troca e-mails, CPFs e telefones por [EMAIL], [CPF] e [TELEFONE] dentro de mensagens, transcrições e comentários.",
+      "default": true,
+      "required": false
+    },
+    "max_registros": {
+      "type": "number",
+      "title": "Máximo de registros por consulta",
+      "description": "Teto de registros (ou mensagens) retornados por chamada de ferramenta.",
+      "default": 500,
+      "min": 1,
+      "max": 5000,
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32"
+    ]
+  },
+  "keywords": [
+    "bitrix24",
+    "crm",
+    "mcp",
+    "whatsapp",
+    "somente-leitura"
+  ],
+  "license": "MIT"
+}

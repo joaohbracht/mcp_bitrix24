@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bitrix24-mcp-readonly"
+version = "1.0.0"
+description = "Servidor MCP somente leitura para Bitrix24 (multi-contas) via webhook de entrada"
+requires-python = ">=3.12"
+readme = "README.md"
+license = "MIT"
+keywords = ["bitrix24", "mcp", "claude", "crm", "model-context-protocol"]
+dependencies = [
+    "mcp>=2.3,<3",
+    "httpx>=0.28",
+    "pydantic>=2.8",
+    "tzdata>=2024.1",  # base de fusos para zoneinfo no Windows
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[project.scripts]
+bitrix24-mcp = "bitrix24_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["src"]

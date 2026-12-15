@@ -1,0 +1,27 @@
+# Ao publicar uma tag v* (ex.: v1.0.0), roda os testes, gera o .mcpb e o anexa a um Release.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  mcpb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: pip install -e ".[dev]" && python -m pytest -q
+      - run: bash extensao/build.sh
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/bitrix24.mcpb
+          generate_release_notes: true

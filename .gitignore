@@ -1,0 +1,20 @@
+# Segredos (webhooks do Bitrix24) — NUNCA versionar
+.env
+.env.*
+!.env.example
+.mcp.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# SO / IDE
+.DS_Store
+.vscode/
+.idea/
